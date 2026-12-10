@@ -8,20 +8,20 @@ export const routes: Routes = [
     },
     {
         path: 'verify',
-        loadComponent: () => import('./pages/auth/verify/verify.component').then(m => m.VerifyComponent)
+        loadComponent: () => import('./pages/auth/verify/verify').then(m => m.Verify)
     },
     // Dashboard
     {
         path: 'dashboard/settings',
-        loadComponent: () => import('./pages/dashboard/settings/settings.component').then(m => m.SettingsComponent)
+        loadComponent: () => import('./pages/dashboard/settings/settings').then(m => m.Settings)
     },
     {
         path: 'dashboard/pdfs-deca',
-        loadComponent: () => import('./pages/dashboard/pdfs-deca/pdfs-deca.component').then(m => m.PdfsDecaComponent )
+        loadComponent: () => import('./pages/dashboard/pdfs-deca/pdfs-deca').then(m => m.PdfsDeca )
     },
     {
         path: 'dashboard/create-new-pdf-deca',
-        loadComponent: () => import('./pages/dashboard/create-new-pdf-deca/create-new-pdf-deca.component').then(m => m.CreateNewPdfDecaComponent)
+        loadComponent: () => import('./pages/dashboard/create-new-pdf-deca/create-new-pdf-deca').then(m => m.CreateNewPdfDeca)
     },
     // Cualquier ruta desconocida vuelve al inicio
     {
