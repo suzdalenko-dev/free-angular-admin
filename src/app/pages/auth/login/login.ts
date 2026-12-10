@@ -1,21 +1,41 @@
-import { Component, inject } from '@angular/core';
-import { Auth } from '../../../core/services/auth';
+import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Environment } from '../../../core/services/environment';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
 export class Login {
-   private auth = inject(Auth);
+  
+  email: string = localStorage.getItem('userEmail') || '';
+  leyendaInit = signal('Crear mis PDFs DECA Gratis');
 
-  clickContinue(email: string): void {
-    if(email && email.includes('@') && email.includes('.')) {
-      this.auth.requestLogin(email);
+  clickContinue(): void {
+    if(this.email.trim() && this.email.includes('@') && this.email.includes('.')) {
+      this.leyendaInit.set('Comunicando...');
+      fetch(`${Environment.apiUrl}login?email=${this.email.trim()}&locate=${Environment.locate}`).then((r: any) => r.json()).then((r: any) => {
+        if (r && r.user && r.user.id > 0 && r.user.email) {
+            console.log(r.user)
+            this.leyendaInit.set('Revise el correo');
+            console.log(this.leyendaInit);
+            window.localStorage.setItem('userId', r.user.id);
+            window.localStorage.setItem('userEmail', r.user.email);
+            alert('Correo enviado a: ' + r.user.email+'.\n Por favor, revise su bandeja de entrada y siga las instrucciones para completar el inicio de sesión.');
+        } else {
+            this.leyendaInit.set('Error');
+            alert('Error en el inicio de sesión: Respuesta inesperada del servidor.');
+        }
+      }).catch(e => {
+        this.leyendaInit.set('Error');
+        alert('Error: ' + e);
+      });
     } else {
       alert('Por favor, ingrese un correo electrónico válido.');
+     this.leyendaInit.set('Correo incorrecto');
     }
   }
 

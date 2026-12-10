@@ -11,21 +11,13 @@
       </p>
       <form>
         <label for="email">Correo electrónico</label>
-        <input
-            #emailInput
-            type="email"
-            name="email"
-            placeholder="nombre@ejemplo.com"
-            autocomplete="email"
-            required
-        >
-        <button (click)="clickContinue(emailInput.value)" type="button">
-          Continuar
+        <input type="email" name="email" placeholder="nombre@ejemplo.com" autocomplete="email" required [(ngModel)]="email"/>
+        <button (click)="clickContinue()" type="button">
+          {{leyendaInit()}}
         </button>
       </form>
       <p class="terms">
-        Al continuar, aceptas las condiciones de uso
-        y la política de privacidad.
+        Al continuar, aceptas las condiciones de uso y la política de privacidad.
       </p>
     </section>
   </main>
