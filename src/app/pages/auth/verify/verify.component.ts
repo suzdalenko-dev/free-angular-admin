@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   styleUrl: './verify.component.css',
   templateUrl: './verify.component.html',
 })
-export class VerifyComponent {}
+export class VerifyComponent {
+  
+}
