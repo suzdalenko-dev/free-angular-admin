@@ -1,88 +1,59 @@
-# Free Angular Tailwind Admin Dashboard Template - TailAdmin Angular
+# Html
 
-TailAdmin Angular is a **free and open-source admin dashboard template** built with **Angular** and **Tailwind CSS**. It provides developers with everything they need to create a feature-rich, data-driven **back-end, dashboard, or admin panel** for any type of web project.
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
 
-![TailAdmin Angular Admin Dashboard](./angular-tailwind.png)
+## Development server
 
-With TailAdmin Angular, you’ll get access to a complete set of **dashboard UI components, elements, and ready-to-use pages** to build a modern, high-quality admin panel. Whether it’s for a **complex web application** or a **lightweight project**, TailAdmin Angular is designed to speed up development of any kind of dashboards and admin panels.
-
-TailAdmin leverages the **powerful ecosystem of Angular 20+**, along with **TypeScript** and the utility-first styling of **Tailwind CSS v4**. Combined, they make TailAdmin Angular a perfect foundation to launch your dashboard or admin panel quickly and effectively.
-
-TailAdmin Angular comes with essential UI components and layouts for building **feature-rich, data-driven dashboards** and **admin panels**. TailAdmin Angular is built on:
-
-- **Angular 22+**
-- **TypeScript**
-- **Tailwind CSS v4**
-
-### Quick Links
-
-- ✨ [Visit Website](https://tailadmin.com/)
-- 🚀 [Angular Demo](https://angular-demo.tailadmin.com/)
-- 📄 [Documentation](https://tailadmin.com/docs)
-- ⬇️ [Download](https://tailadmin.com/download)
-- 🖌️ [Figma Design File (Free Edition)](https://www.figma.com/community/file/1463141366275764364)
-- ⚡ [Get PRO Version](https://tailadmin.com/pricing)
-
----
-
-## Feature Comparison
-
-| Feature                        | Free Version                    | Pro Version 🌟                                                                                                    |
-| ------------------------------ | ------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| **Dashboards**                 | 1 Unique Dashboard              | 7 Unique Dashboards: Analytics, Ecommerce, Marketing, SaaS, CRM, Stocks, Logistics and more (more coming soon) 📈 |
-| **UI Elements and Components** | 100+ UI elements and components | Included in 500+ components and UI elements                                                                       |
-| **Design Files**               | Basic Figma design files        | Complete Figma design system file                                                                                 |
-| **Support**                    | Community support               | Email support                                                                                                     |
-
-### Other Versions
-
-- [Next.js Version](https://github.com/TailAdmin/free-nextjs-admin-dashboard)
-- [React.js Version](https://github.com/TailAdmin/free-react-tailwind-admin-dashboard)
-- [Vue.js Version](https://github.com/TailAdmin/vue-tailwind-admin-dashboard)
-- [Angular Version](https://github.com/TailAdmin/free-angular-tailwind-dashboard)
-- [Laravel Version](https://github.com/TailAdmin/tailadmin-laravel)
-
-## Installation
-
-### Prerequisites
-
-Before you start, make sure you have:
-
-- **Node.js 20.x or later** (Node.js 20.x recommended)
-- **Angular CLI** installed globally:
+To start a local development server, run:
 
 ```bash
-npm install -g @angular/cli
+ng serve
 ```
 
----
+Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-### Cloning the Repository
+## Code scaffolding
 
-Clone the repository:
+Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
 
 ```bash
-git clone https://github.com/TailAdmin/free-angular-admin-dashboard.git
+ng generate component component-name
 ```
 
----
-
-### Install Dependencies
+For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
 ```bash
-npm install
-# or
-yarn install
+ng generate --help
 ```
 
----
+## Building
 
-### Start Development Server
+To build the project run:
 
 ```bash
-npm start
-ng dev
+ng build
 ```
 
-Then open:
-👉 `http://localhost:4200`
+This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+
+## Running unit tests
+
+To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+
+```bash
+ng test
+```
+
+## Running end-to-end tests
+
+For end-to-end (e2e) testing, run:
+
+```bash
+ng e2e
+```
+
+Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+
+## Additional Resources
+
+For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
