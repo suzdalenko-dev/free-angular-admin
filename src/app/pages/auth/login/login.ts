@@ -13,16 +13,7 @@ export class Login {
 
   clickContinue(email: string): void {
     if(email && email.includes('@') && email.includes('.')) {
-      this.auth.requestLogin(email).subscribe({
-        next: (response: any) => {
-          console.log('Login request successful:', response);
-
-        },
-        error: (error: any) => {
-          alert('Error en el inicio de sesión: \n'+ error.message);
-
-        }
-      });
+      this.auth.requestLogin(email);
     } else {
       alert('Por favor, ingrese un correo electrónico válido.');
     }
