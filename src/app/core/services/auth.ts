@@ -8,8 +8,10 @@ export class Auth {
   private http   = inject(HttpClient);
 
 
-  requestLogin(email: string, locate: string): void {
+  requestLogin(email: string): void {
     console.log(Environment.apiUrl);
+
+    let locate = Environment.locate;
 
     this.http.get<any>(`${Environment.apiUrl}login?email=${email}&locate=${locate}`).subscribe({
 
