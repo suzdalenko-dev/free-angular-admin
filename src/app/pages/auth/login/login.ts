@@ -13,7 +13,7 @@ export class Login {
 
   clickContinue(email: string): void {
     if(email && email.includes('@') && email.includes('.')) {
-      this.auth.requestLogin(email);
+      this.auth.requestLogin(email, locate);
     } else {
       alert('Por favor, ingrese un correo electrónico válido.');
     }

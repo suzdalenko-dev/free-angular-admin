@@ -1,16 +1,17 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Environment } from './environment';
 
 @Injectable({providedIn: 'root'})
 
 export class Auth {
   private http   = inject(HttpClient);
-  private apiUrl = window.location.origin.includes('localhost') ? 'http://localhost:5006/api/' : 'https://deca.runasp.net/api/';
 
-  requestLogin(email: string): void {
-    console.log(this.apiUrl);
 
-    this.http.get<any>(`${this.apiUrl}login?email=${email}`).subscribe({
+  requestLogin(email: string, locate: string): void {
+    console.log(Environment.apiUrl);
+
+    this.http.get<any>(`${Environment.apiUrl}login?email=${email}&locate=${locate}`).subscribe({
 
         next: (response) => {
             if (response && response.info && response.info.id > 0) {
