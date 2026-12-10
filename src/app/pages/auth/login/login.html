@@ -9,18 +9,17 @@
       <p class="description">
         Introduce tu correo electrónico para continuar.
       </p>
-      <form (submit)="onSubmit($event)">
+      <form>
         <label for="email">Correo electrónico</label>
         <input
-          #emailInput
-          id="email"
-          type="email"
-          name="email"
-          placeholder="nombre@ejemplo.com"
-          autocomplete="email"
-          required
+            #emailInput
+            type="email"
+            name="email"
+             placeholder="nombre@ejemplo.com"
+            autocomplete="email"
+            required
         >
-        <button type="submit">
+        <button (click)="clickContinue(emailInput.value)">
           Continuar
         </button>
       </form>

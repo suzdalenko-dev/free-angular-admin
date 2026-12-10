@@ -9,10 +9,12 @@ import { Component } from '@angular/core';
 })
 export class Login {
 
-  onSubmit(event: SubmitEvent): void {
-    event.preventDefault();
-
-    // Más adelante conectaremos este formulario con la API .NET.
+  clickContinue(email: string): void {
+    if(email && email.includes('@') && email.includes('.')) {
+      alert(email);
+    } else {
+      alert('Por favor, ingrese un correo electrónico válido.');
+    }
   }
 
 }
