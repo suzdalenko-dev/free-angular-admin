@@ -1,0 +1,36 @@
+<div class="login-page">
+  <header class="brand">
+    <div class="brand-logo">D</div>
+    <span>DECA</span>
+  </header>
+  <main class="login-container">
+    <section class="login-card">
+      <h1>Bienvenido a DECA</h1>
+      <p class="description">
+        Introduce tu correo electrónico para continuar.
+      </p>
+      <form (submit)="onSubmit($event)">
+        <label for="email">Correo electrónico</label>
+        <input
+          #emailInput
+          id="email"
+          type="email"
+          name="email"
+          placeholder="nombre@ejemplo.com"
+          autocomplete="email"
+          required
+        >
+        <button type="submit">
+          Continuar
+        </button>
+      </form>
+      <p class="terms">
+        Al continuar, aceptas las condiciones de uso
+        y la política de privacidad.
+      </p>
+    </section>
+  </main>
+  <footer>
+    DECA · Documentación electrónica
+  </footer>
+</div>
