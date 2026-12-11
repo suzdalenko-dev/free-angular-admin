@@ -175,7 +175,7 @@
 }
 
 .page-content {
-  padding: 16px 28px 32px;
+  padding: 0px 28px 0px; 
 }
 
 /* MOBILE */
@@ -241,9 +241,7 @@
     border-bottom: 1px solid #eeeeee;
   }
 
-  .page-content {
-    padding: 20px 16px;
-  }
+
 
 
   /* En móvil, el menú siempre muestra los textos */
