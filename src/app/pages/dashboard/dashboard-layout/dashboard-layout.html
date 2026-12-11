@@ -1,58 +1,135 @@
 
 <div class="dashboard">
 
-  <aside class="sidebar">
+  <!-- Fondo para cerrar el menú en móvil -->
+  @if (mobileSidebarOpen()) {
+    <button
+      class="sidebar-backdrop"
+      type="button"
+      aria-label="Cerrar menú"
+      (click)="closeMobileSidebar()">
+    </button>
+  }
+
+  <aside
+    class="sidebar"
+    [class.collapsed]="sidebarCollapsed()"
+    [class.mobile-open]="mobileSidebarOpen()">
 
     <div class="sidebar-header">
+
       <div class="logo">D</div>
-      <span>DECA</span>
+
+      @if (!sidebarCollapsed()) {
+        <span class="brand-name">DECA</span>
+      }
+
     </div>
 
     <nav class="sidebar-menu">
 
       <div class="menu-section">
-        <span class="menu-title">DOCUMENTOS</span>
 
-        <a routerLink="/dashboard/create-new-pdf-deca"
-           routerLinkActive="active">
+        @if (!sidebarCollapsed()) {
+          <span class="menu-title">DOCUMENTOS</span>
+        }
+
+        <a
+          routerLink="/dashboard/create-new-pdf-deca"
+          routerLinkActive="active"
+          [title]="sidebarCollapsed() ? 'Crear DECA nuevo' : ''"
+          (click)="closeMobileSidebar()">
+
           <span class="menu-icon">＋</span>
-          Crear DECA nuevo
+
+          @if (!sidebarCollapsed()) {
+            <span class="menu-label">Crear DECA nuevo</span>
+          }
+
         </a>
 
-        <a routerLink="/dashboard/pdfs-deca"
-           routerLinkActive="active">
+        <a
+          routerLink="/dashboard/pdfs-deca"
+          routerLinkActive="active"
+          [title]="sidebarCollapsed() ? 'Listado DECAs' : ''"
+          (click)="closeMobileSidebar()">
+
           <span class="menu-icon">▤</span>
-          Listado DECAs
+
+          @if (!sidebarCollapsed()) {
+            <span class="menu-label">Listado DECAs</span>
+          }
+
         </a>
+
       </div>
 
       <div class="menu-section">
-        <span class="menu-title">CUENTA</span>
 
-        <a routerLink="/dashboard/settings"
-           routerLinkActive="active">
+        @if (!sidebarCollapsed()) {
+          <span class="menu-title">CUENTA</span>
+        }
+
+        <a
+          routerLink="/dashboard/settings"
+          routerLinkActive="active"
+          [title]="sidebarCollapsed() ? 'Ajustes' : ''"
+          (click)="closeMobileSidebar()">
+
           <span class="menu-icon">⚙</span>
-          Ajustes
+
+          @if (!sidebarCollapsed()) {
+            <span class="menu-label">Ajustes</span>
+          }
+
         </a>
 
-        <a routerLink="/dashboard/about-me"
-           routerLinkActive="active">
+        <a
+          routerLink="/dashboard/about-me"
+          routerLinkActive="active"
+          [title]="sidebarCollapsed() ? 'Sobre mí' : ''"
+          (click)="closeMobileSidebar()">
+
           <span class="menu-icon">◎</span>
-          Sobre mí
+
+          @if (!sidebarCollapsed()) {
+            <span class="menu-label">Sobre mí</span>
+          }
+
         </a>
+
       </div>
 
     </nav>
 
-    <div class="sidebar-footer">
-      <span>DECA</span>
-      <small>Gestión documental</small>
-    </div>
+    @if (!sidebarCollapsed()) {
+      <div class="sidebar-footer">
+        <span>DECA</span>
+        <small>Gestión documental</small>
+      </div>
+    }
 
   </aside>
 
   <main class="content">
-    <router-outlet />
+
+    <header class="content-header">
+      <button
+        class="sidebar-toggle"
+        type="button"
+        (click)="toggleSidebar()"
+        [attr.aria-label]="sidebarCollapsed() || mobileSidebarOpen() ? 'Abrir menú' : 'Cerrar menú'"
+        title="Mostrar u ocultar menú">
+
+        <span>☰</span>
+
+      </button>
+    </header>
+
+    <section class="page-content">
+      <router-outlet />
+    </section>
+
   </main>
 
 </div>
