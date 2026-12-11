@@ -1,0 +1,145 @@
+
+.about-page {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0px 35px 60px;
+    color: #242424;
+    box-sizing: border-box;
+}
+
+.about-header {
+    padding-bottom: 35px;
+    border-bottom: 1px solid #e5e5e5;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: 14px;
+    color: #777;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.about-header h1 {
+    margin: 0;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.subtitle {
+    max-width: 650px;
+    margin-top: 12px;
+    color: #666;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.about-section {
+    margin-bottom: 38px;
+}
+
+.about-section h2,
+.about-contact h2 {
+    margin: 0 0 17px;
+    font-size: 21px;
+    font-weight: 650;
+    letter-spacing: -0.4px;
+}
+
+.about-section p,
+.about-contact p {
+    margin: 0 0 15px;
+    color: #555;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.about-section strong {
+    color: #292929;
+    font-weight: 600;
+}
+
+.feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding-left: 22px;
+    color: #555;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.feature-list li {
+    padding-left: 5px;
+}
+
+.about-contact {
+    margin-top: 45px;
+    padding: 25px;
+    background: #f7f7f7;
+    border: 1px solid #ededed;
+    border-radius: 12px;
+}
+
+.about-contact a {
+    display: inline-block;
+    margin-top: 5px;
+    color: #222;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.about-contact a:hover {
+    text-decoration: underline;
+}
+
+.about-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 45px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e5e5;
+    color: #888;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .about-page {
+        padding: 30px 20px 45px;
+    }
+
+    .about-header h1 {
+        font-size: 32px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+    }
+
+    .about-section h2,
+    .about-contact h2 {
+        font-size: 19px;
+    }
+
+    .about-section p,
+    .about-contact p,
+    .feature-list {
+        font-size: 14px;
+    }
+
+    .about-contact {
+        padding: 20px;
+    }
+
+    .about-footer {
+        flex-direction: column;
+    }
+}

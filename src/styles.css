@@ -2,3 +2,10 @@
 *{
     font-family: Consolas, monospace;
 }
+.link_a{
+    text-decoration: none;
+    color: #48586D;
+}
+.link_a:hover{
+    cursor: pointer;
+}

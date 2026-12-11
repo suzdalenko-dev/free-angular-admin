@@ -35,4 +35,7 @@ export class DashboardLayout {
   closeMobileSidebar(): void {
     this.mobileSidebarOpen.set(false);
   }
+
+  user_email_signal = signal(window.localStorage.getItem('userEmail') || '');
+  user_id_signal    = signal(window.localStorage.getItem('userId') || '');
 }

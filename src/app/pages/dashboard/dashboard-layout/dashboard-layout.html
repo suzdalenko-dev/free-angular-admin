@@ -104,8 +104,8 @@
 
     @if (!sidebarCollapsed()) {
       <div class="sidebar-footer">
-        <span>DECA</span>
-        <small>Gestión documental</small>
+        <span>{{user_email_signal()}}</span>
+        <small>Gestión documental # {{user_id_signal()}}</small>
       </div>
     }
 
