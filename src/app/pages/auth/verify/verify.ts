@@ -11,6 +11,7 @@ export class Verify implements OnInit {
   token = signal('');
   message = signal('Procesando acceso..');
   estado = signal('Iniciando')
+  user_email = signal(window.localStorage.getItem('userEmail') || '');
 
   ngOnInit(): void {
     const fragment = window.location.hash.substring(1);
@@ -26,7 +27,8 @@ export class Verify implements OnInit {
 
     this.message.set('Validando token de acceso...');
 
-    const url = `${Environment.apiUrl}put_token_get_jwt?token=${encodeURIComponent(token)}`;
+
+    const url = `${Environment.apiUrl}put_token_get_jwt?token=${encodeURIComponent(token)}&email=${encodeURIComponent(this.user_email())}}`;
 
     fetch(url)
       .then(async response => {
