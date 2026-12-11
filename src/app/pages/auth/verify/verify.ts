@@ -24,23 +24,31 @@ export class Verify implements OnInit {
       return;
     }
 
-    this.message.set('Iniciando servicio de login...');
-    fetch(`${Environment.apiUrl}put_token_get_jwt?token=${token}`).then((r: any) => r.json()).then((r: any) => {
-      if (r && r.user && r.user.id > 0 && r.user.email && r.user.jwt) {
-        console.log(r.user)
-        this.message.set('Sesion iniciada');
-        window.localStorage.setItem('userId', r.user.id);
-        window.localStorage.setItem('userEmail', r.user.email);
-        window.localStorage.setItem('jwt', r.user.jwt);
-        window.location.href = '/dashboard';
-      } else {
-        this.message.set('Error al recibir jwt token');
-        alert('Error en el inicio de sesión: Respuesta inesperada del servidor.');
-      }
-    }).catch(e => {
-      this.message.set('Error http request');
-      alert('Error: ' + e);
-    });
+    this.message.set('Validando token de acceso...');
+
+    const url = `${Environment.apiUrl}put_token_get_jwt?token=${encodeURIComponent(token)}`;
+
+    fetch(url)
+      .then(async response => {
+        if (!response.ok) { throw new Error(`Error HTTP ${response.status}`); }
+        return await response.json();
+      }).then((r: any) => {
+        if (r?.user?.id > 0 && r.user.email && r.user.jwt) {
+          this.estado.set('correcto');
+          this.message.set('Sesión iniciada correctamente');
+
+          window.localStorage.setItem('userId', r.user.id);
+          window.localStorage.setItem('userEmail', r.user.email);
+          window.localStorage.setItem('jwt', r.user.jwt);
+          setTimeout(() => { window.location.href = '/dashboard'; }, 3000);
+        } else {
+          this.estado.set('error');
+          this.message.set('El servidor no ha devuelto los datos de sesión esperados.');
+        }
+      }).catch(error => {
+        this.estado.set('error');
+        this.message.set(`Error al verificar el acceso: ${error.message}`);
+      });
   }
 
 

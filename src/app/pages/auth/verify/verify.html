@@ -1,1 +1,64 @@
-<p>verify works!</p>
+
+<main class="verify-page">
+
+  <section class="verify-card">
+
+    <header class="verify-header">
+      <div class="logo">D</div>
+      <span>DECA</span>
+    </header>
+
+    <div class="verify-content">
+
+      <div class="verify-icon"
+           [class.error]="estado() === 'error'"
+           [class.success]="estado() === 'correcto'">
+
+        @if (estado() === 'error') {
+          <span class="icon">!</span>
+        } @else if (estado() === 'correcto') {
+          <span class="icon">✓</span>
+        } @else {
+          <div class="spinner"></div>
+        }
+
+      </div>
+
+      <h1>Verificación de acceso</h1>
+
+      <p class="description">
+        Estamos comprobando tu identidad para iniciar sesión en DECA.
+      </p>
+
+      <div class="status">
+        <span class="status-dot"
+              [class.error-dot]="estado() === 'error'"
+              [class.success-dot]="estado() === 'correcto'">
+        </span>
+
+        <span>{{ message() }}</span>
+      </div>
+
+      <div class="token-container">
+        <span class="token-label">TOKEN DE ACCESO</span>
+        <span class="token-value">
+          {{ token() ? token().substring(0, 11) + '••••••••' : 'No recibido' }}
+        </span>
+      </div>
+
+      @if (estado() === 'error') {
+        <a class="back-button" href="/">
+          Volver al inicio
+        </a>
+      }
+
+    </div>
+
+    <footer class="verify-footer">
+      Acceso seguro · DECA
+    </footer>
+
+  </section>
+
+</main>
+
