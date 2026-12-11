@@ -27,14 +27,17 @@ export class Verify implements OnInit {
 
     this.message.set('Validando token de acceso...');
 
-
-    const url = `${Environment.apiUrl}put_token_get_jwt?token=${encodeURIComponent(token)}&email=${encodeURIComponent(this.user_email())}}`;
+    const url = `${Environment.apiUrl}put_token_get_jwt?token=${encodeURIComponent(token)}&email=${encodeURIComponent(this.user_email())}`;
 
     fetch(url)
       .then(async response => {
         if (!response.ok) { throw new Error(`Error HTTP ${response.status}`); }
         return await response.json();
       }).then((r: any) => {
+        let errorMessage = '';
+        if(r && r.user && r.user.message){
+          errorMessage = r.user.message;
+        }
         if (r?.user?.id > 0 && r.user.email && r.user.jwt) {
           this.estado.set('correcto');
           this.message.set('Sesión iniciada correctamente');
@@ -44,8 +47,10 @@ export class Verify implements OnInit {
           window.localStorage.setItem('jwt', r.user.jwt);
           setTimeout(() => { window.location.href = '/dashboard'; }, 3000);
         } else {
+          
+          
           this.estado.set('error');
-          this.message.set('El servidor no ha devuelto los datos de sesión esperados.');
+          this.message.set(`El servidor no ha devuelto los datos de sesión esperados. ${errorMessage}`);
         }
       }).catch(error => {
         this.estado.set('error');

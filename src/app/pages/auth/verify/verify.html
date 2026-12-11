@@ -1,18 +1,13 @@
 
 <main class="verify-page">
-
   <section class="verify-card">
-
     <header class="verify-header">
       <div class="logo">D</div>
       <span>DECA</span>
     </header>
 
     <div class="verify-content">
-
-      <div class="verify-icon"
-           [class.error]="estado() === 'error'"
-           [class.success]="estado() === 'correcto'">
+      <div class="verify-icon" [class.error]="estado() === 'error'" [class.success]="estado() === 'correcto'">
 
         @if (estado() === 'error') {
           <span class="icon">!</span>
@@ -21,7 +16,6 @@
         } @else {
           <div class="spinner"></div>
         }
-
       </div>
 
       <h1>Verificación de acceso</h1>

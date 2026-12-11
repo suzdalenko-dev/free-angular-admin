@@ -1,9 +1,58 @@
-<div class="dashboard">
-    <aside class="sidebar">
-        <!-- Aquí irá el menú lateral -->
-    </aside>
 
-    <main class="content">
-        <router-outlet />
-    </main>
+<div class="dashboard">
+
+  <aside class="sidebar">
+
+    <div class="sidebar-header">
+      <div class="logo">D</div>
+      <span>DECA</span>
+    </div>
+
+    <nav class="sidebar-menu">
+
+      <div class="menu-section">
+        <span class="menu-title">DOCUMENTOS</span>
+
+        <a routerLink="/dashboard/create-new-pdf-deca"
+           routerLinkActive="active">
+          <span class="menu-icon">＋</span>
+          Crear DECA nuevo
+        </a>
+
+        <a routerLink="/dashboard/pdfs-deca"
+           routerLinkActive="active">
+          <span class="menu-icon">▤</span>
+          Listado DECAs
+        </a>
+      </div>
+
+      <div class="menu-section">
+        <span class="menu-title">CUENTA</span>
+
+        <a routerLink="/dashboard/settings"
+           routerLinkActive="active">
+          <span class="menu-icon">⚙</span>
+          Ajustes
+        </a>
+
+        <a routerLink="/dashboard/about-me"
+           routerLinkActive="active">
+          <span class="menu-icon">◎</span>
+          Sobre mí
+        </a>
+      </div>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <span>DECA</span>
+      <small>Gestión documental</small>
+    </div>
+
+  </aside>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+
 </div>
