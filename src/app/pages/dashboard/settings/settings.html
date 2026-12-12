@@ -1,3 +1,172 @@
+
+<section class="settings-page">
+    <header class="settings-header">
+        <span class="eyebrow">CONFIGURACIÓN</span>
+        <h1>Mi empresa</h1>
+        <p class="subtitle">
+            Configura los datos de tu empresa y los vehículos
+            que utilizas en las operaciones de transporte.
+        </p>
+    </header>
+    <section class="settings-section">
+        <div class="section-header">
+            <h2>Datos de la empresa</h2>
+            <p>
+                Estos datos aparecerán en los documentos DeCA.
+            </p>
+        </div>
+        <form class="settings-form">
+            <div class="form-group">
+                <label for="companyName">
+                    Razón social / Nombre de la empresa
+                </label>
+                <input
+                    type="text"
+                    id="companyName"
+                    name="companyName"
+                    placeholder="Nombre de la empresa">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="country">
+                        País
+                    </label>
+                    <input
+                        type="text"
+                        id="country"
+                        name="country"
+                        placeholder="España">
+                </div>
+                <div class="form-group">
+                    <label for="taxId">
+                        NIF / CIF
+                    </label>
+                    <input
+                        type="text"
+                        id="taxId"
+                        name="taxId"
+                        placeholder="B12345678">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="address">
+                    Dirección
+                </label>
+                <input
+                    type="text"
+                    id="address"
+                    name="address"
+                    placeholder="Dirección de la empresa">
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    Guardar datos
+                </button>
+            </div>
+        </form>
+    </section>
+    <section class="settings-section">
+
+        <div class="section-header">
+            <h2>Flota de vehículos</h2>
+            <p>
+                Registra los camiones y sus remolques asociados.
+            </p>
+        </div>
+
+        <div class="fleet-container">
+            <div class="fleet-row fleet-header">
+                <span>Camión</span>
+                <span>Remolque</span>
+                <span>Acción</span>
+            </div>
+
+            <!-- VEHÍCULO 1 -->
+            <div class="fleet-row">
+
+                <div class="fleet-cell">
+                    <label>Camión</label>
+                    <input
+                        type="text"
+                        name="truck[]"
+                        value="1234 ABC"
+                        placeholder="Matrícula">
+                </div>
+
+                <div class="fleet-cell">
+                    <label>Remolque</label>
+                    <input
+                        type="text"
+                        name="trailer[]"
+                        value="R-1234-BBC"
+                        placeholder="Opcional">
+                </div>
+
+                <div class="fleet-action">
+                    <button type="button" class="btn-delete">
+                        Eliminar
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- VEHÍCULO 2 -->
+            <div class="fleet-row">
+
+                <div class="fleet-cell">
+                    <label>Camión</label>
+                    <input
+                        type="text"
+                        name="truck[]"
+                        value="5678 DEF"
+                        placeholder="Matrícula">
+                </div>
+
+                <div class="fleet-cell">
+                    <label>Remolque</label>
+                    <input
+                        type="text"
+                        name="trailer[]"
+                        placeholder="Opcional">
+                </div>
+
+                <div class="fleet-action">
+                    <button type="button" class="btn-delete">
+                        Eliminar
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- AÑADIR VEHÍCULO -->
+        <div class="fleet-footer">
+
+            <button type="button" class="btn-secondary">
+                + Añadir vehículo
+            </button>
+
+        </div>
+
+        <!-- GUARDAR FLOTA -->
+        <div class="form-actions">
+            <button type="button" class="btn-primary">
+                Guardar flota
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="settings-footer">
+        <span>DECA · Configuración de empresa</span>
+    </footer>
+
+</section>
+
+
 <!--
 Datos de empresa
 - Razón social / nombre de la empresa.

@@ -1,0 +1,294 @@
+
+.settings-page {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 35px 60px;
+    color: #555;
+    box-sizing: border-box;
+}
+
+/* CABECERA */
+
+.settings-header {
+    padding-bottom: 35px;
+    border-bottom: 1px solid #e5e5e5;
+    margin-bottom: 35px;
+}
+
+.settings-header h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.settings-header .subtitle {
+    max-width: 650px;
+    margin-top: 12px;
+    color: black;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* SECCIONES */
+
+.settings-section {
+    margin-bottom: 45px;
+}
+
+.section-header {
+    margin-bottom: 22px;
+}
+
+.section-header h2 {
+    margin: 0 0 8px;
+    color: #222;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.4px;
+}
+
+.section-header p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* FORMULARIOS */
+
+.settings-form {
+    max-width: 850px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label,
+.fleet-cell label {
+    color: #333;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.fleet-cell input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 1px solid #dedede;
+    border-radius: 5px;
+    outline: none;
+    background: white;
+    color: #222;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s;
+}
+
+.form-group input::placeholder,
+.fleet-cell input::placeholder {
+    color: #aaa;
+}
+
+.form-group input:focus,
+.fleet-cell input:focus {
+    border-color: #777;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* BOTONES */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-delete {
+    height: 37px;
+    padding: 0 18px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+    border: 1px solid #222;
+    background: #222;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #444;
+    border-color: #444;
+}
+
+.btn-secondary {
+    border: 1px solid #ccc;
+    background: white;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #f5f5f5;
+    border-color: #999;
+}
+
+.btn-delete {
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid #e2e2e2;
+    background: white;
+    color: #777;
+}
+
+.btn-delete:hover {
+    border-color: #999;
+    background: #f5f5f5;
+    color: #222;
+}
+
+/* FLOTA DE VEHÍCULOS */
+
+.fleet-container {
+    width: 100%;
+    border: 1px solid #e5e5e5;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.fleet-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 110px;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 18px;
+    border-bottom: 1px solid #ededed;
+}
+
+.fleet-row:last-child {
+    border-bottom: none;
+}
+
+.fleet-header {
+    min-height: 42px;
+    background: #f7f7f7;
+    color: #555;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fleet-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.fleet-cell label {
+    display: none;
+}
+
+.fleet-action {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.fleet-footer {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 15px;
+}
+
+/* PIE DE PÁGINA */
+
+.settings-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 45px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e5e5;
+    color: #888;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .settings-page {
+        padding: 30px 20px 45px;
+    }
+
+    .settings-header h1 {
+        font-size: 28px;
+    }
+
+    .settings-header .subtitle {
+        font-size: 14px;
+    }
+
+    .section-header h2 {
+        font-size: 18px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .fleet-header {
+        display: none;
+    }
+
+    .fleet-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .fleet-cell label {
+        display: block;
+    }
+
+    .fleet-action {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+
+    .fleet-action .btn-delete {
+        width: 100%;
+    }
+
+    .settings-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .fleet-row {
+        grid-template-columns: 1fr;
+    }
+
+    .fleet-action {
+        grid-column: auto;
+    }
+
+}
